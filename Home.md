@@ -1,4 +1,4 @@
-Welcome to the IoT.Keystone Innovator Board Wiki
+# Welcome to the IoT.Keystone Innovator Board Wiki
 
 The IoT.Keystone platform is a powerful IoT sensor acquisition and communication system designed for ease of use and security.  It has everything you need out of the box - literally - attach the battery, shake to activate and use our app on your mobile device to point it to your target cloud platform.  IoT has never been easier.
 
