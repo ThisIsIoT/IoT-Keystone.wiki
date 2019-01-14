@@ -4,7 +4,9 @@ The IoT.Keystone platform is a powerful IoT sensor acquisition and communication
 
 For the developer-minded innovators out there, you can build and load the firmware from this repository to create applications that aren't included in the examples provided under `examples/platform-specific/keystone`.
 
-Please be patient while we build up our user guides, tutorials and add other important information about the new IoT.Keystone technology.
+Please be patient while we build up our user guides, tutorials and add other important documentation about the new IoT.Keystone technology.
+
+If you don't have or want to use your mobile device, you can use the board's USB to communicate via shell commands over a serial port and your favorite terminal program.  Tune your terminal program to 115,200 baud N,8,1.  Ensure that CR+LF (or at least LF - line feed) is sent by your terminal program to have your typed commands received by the IoT.Keystone shell.
 
 ## Applications
 
