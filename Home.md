@@ -10,7 +10,7 @@ If you don't have or want to use your mobile device, you can use the board's USB
 
 ## Applications
 
-We include several demo apps to cover the major use cases like mesh and LoRaWAN networking, data logging and sensor demonstrations.
+We include several demo apps to cover the major use cases like mesh and LoRaWAN networking, BLE beaconing, data logging and sensor demonstrations.
 
 You'll find our open source firmware applications under the [examples/platform-specific/keystone](https://github.com/ThisIsIoT/IoT-Keystone/tree/develop/examples/platform-specific/keystone) directory.
 
