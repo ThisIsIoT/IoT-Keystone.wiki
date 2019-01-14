@@ -10,6 +10,8 @@ Please be patient while we build up our user guides, tutorials and add other imp
 
 We include several demo apps to cover the major use cases like mesh and LoRaWAN networking, data logging and sensor demonstrations.
 
+You'll find our open source firmware applications under the [examples/platform-specific/keystone](https://github.com/ThisIsIoT/IoT-Keystone/tree/develop/examples/platform-specific/keystone) directory.
+
 ### LoRa
 
 This board includes the SX1262 LoRa radio from Semtech. LoRa radio technology is perfect for IoT because it is simultaneously low power, low cost and long range. 
