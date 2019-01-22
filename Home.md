@@ -32,4 +32,27 @@ Load this application onto two IoT.Keystone boards and they automatically sync u
 
 Console-based command and control of the SX1262 LoRa radio.  Sniff the radio environment, setup test transmissions and play with LoRa technology.  Plug the IoT.Keystone Innovator Board into a USB port and tune your terminal program to 115,200 baud.  Ensure that CR+LF (at least LF) is sent by your terminal program to have your typed commands received by the IoT.Keystone shell.
 
+### BLE Beacon
+
+#### Dynamic Beacon
+
+With the IoT.Keystone device simultaneously operating as a BLE beacon and a mesh network node, use the 6LoWPAN mesh network feature of the IoT.Keystone platform to dynamically configure the content of the beacon broadcast packet.  Change the device address and name through a simple command-line interface from another 6LoWPAN node.
+
+#### Beacon Scanner
+
+Use the IoT.Keystone platform to scan the environment for BLE beacons.  This demo app reports interesting features of the beacon environment over time via a LoRaWAN link to The Things Network cloud endpoint for further processing. This application could be used as a "device counter" when mounted in public spaces.  In some situations it will correlate to people counting as their phones often emit BLE beacons.
+
+Reported features include:
+* Number of unique IDs observed in a given time interval -> a measure of device density
+* Median rate at which unique IDs come and go -> a measure of device movement
+* Types of devices identified.
+
+Interesting things can be done with this data for sure.
+
+You can update configuration parameters through the LoRaWAN link from your The Things Network cloud platform.  Updatable parameters include:
+* Frequency of uplink reports for each type of data you are interested in.
+* Scanner duty cycle.
+
+The parameters have a large impact on battery consumption and will determine how long your IoT.Keystone -based board will last before the battery needs replacement or recharge.
+
 
