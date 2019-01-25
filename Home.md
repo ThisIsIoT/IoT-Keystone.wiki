@@ -40,7 +40,7 @@ With the IoT.Keystone device simultaneously operating as a BLE beacon and a mesh
 
 #### Beacon Scanner
 
-Use the IoT.Keystone platform to scan the environment for BLE beacons.  This demo app reports interesting features of the beacon environment over time via a LoRaWAN link to The Things Network cloud endpoint for further processing. This application could be used as a "device counter" when mounted in public spaces.  In some situations it will correlate to people counting as their phones often emit BLE beacons.
+Use the IoT.Keystone platform to scan the environment for BLE beacons.  This demo app reports interesting features of the beacon environment over time via a LoRaWAN link to The Things Network cloud endpoint for further processing. This application could be used as a "device counter" when mounted in public spaces.  In some situations it will correlate to people counting as their phones and wearables often emit BLE advertisements.
 
 Reported features include:
 * Number of unique IDs observed in a given time interval -> a measure of device density
@@ -49,7 +49,7 @@ Reported features include:
 
 Interesting things can be done with this data for sure.
 
-You can update configuration parameters through the LoRaWAN link from your The Things Network cloud platform.  Updatable parameters include:
+You can update configuration parameters through the LoRaWAN link from your The Things Network cloud platform.  Updateable parameters include:
 * Frequency of uplink reports for each type of data you are interested in.
 * Scanner duty cycle.
 
