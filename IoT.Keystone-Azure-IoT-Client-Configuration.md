@@ -3,7 +3,7 @@
 | --- |
 | IoT.Keystone Innovator Board - Certified for Azure IoT variant |
 
-Configure the IoT.Keystone Innovator Board - Certified for Azure IoT variant - to deliver sensor data securely to your Azure IoT Hub.
+Configure the IoT.Keystone Innovator Board - _Certified for Azure IoT variant_ - to deliver sensor data securely to your Azure IoT Hub.
 ===
 ---
 
@@ -22,9 +22,9 @@ Configure the IoT.Keystone Innovator Board - Certified for Azure IoT variant - t
 
 IoT.Keystone is the easiest way to get sensor data to your Azure IoT Hub instance.
 
-Unlike most other development boards, your IoT.Keystone Certified for Azure IoT variant of the IoT.Keystone Innovator Board does not require any coding, building or loading of firmware!  
+Unlike most other development boards, your IoT.Keystone Certified for Azure IoT variant of the IoT.Keystone Innovator Board does not require any coding, building or loading of firmware! No downloading of toolchains and build tools.  It has never been easier to securely move sensor data to the cloud. 
 
-All you'll need to do is provision the device with a connection string.   Unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string using the board's built-in console configuration system.
+All you'll need to do is provision the device with elements of the connection string.   Unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string elements using the board's built-in console configuration system, as described below.
 
 **About this document**
 
