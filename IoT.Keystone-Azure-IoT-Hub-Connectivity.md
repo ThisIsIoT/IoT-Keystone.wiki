@@ -24,7 +24,7 @@ IoT.Keystone is the easiest way to get sensor data to your Azure IoT Hub instanc
 
 Unlike most other development boards, your IoT.Keystone Certified for Azure IoT variant of the IoT.Keystone Innovator Board does not require any coding, building or loading of firmware!  
 
-All you'll need to do is unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string using the board's built-in console configuration system.
+All you'll need to do is provision the device with a connection string.   Unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string using the board's built-in console configuration system.
 
 **About this document**
 
@@ -38,7 +38,6 @@ This document describes how to connect the IoT.Keystone Innovator Board Certifie
 
 You should have the following items ready before beginning the process:
 
--   [Prepare your development environment][setup-devbox-linux]
 -   [Setup your IoT hub][lnk-setup-iot-hub]
 -   [Provision your device and get its credentials][lnk-manage-iot-hub]
 -   {enter your device name here} device.
