@@ -38,104 +38,49 @@ This document describes how to connect the IoT.Keystone Innovator Board Certifie
 
 You should have the following items ready before beginning the process:
 
--   [Setup your IoT hub][lnk-setup-iot-hub]
--   [Provision your device and get its credentials][lnk-manage-iot-hub]
--   {enter your device name here} device.
--   {{Please specify if any other software(s) or hardware(s) are required.}}
+-   Terminal emulator such as PuTTy or TeraTerm.  Ensure your terminal is configured to send Line Feed (LF), or CR+LF at the end of each command you type in.
+-   [Setup your IoT hub](https://github.com/Azure/azure-iot-device-ecosystem/blob/master/setup_iothub.md)
 
-<a name="PrepareDevice"></a>
-# Step 2: Prepare your Device
--   {{Write down the instructions required to setup, configure and connect your device. Please use external links when possible pointing to your own page with device preparation steps.}}
+# Step 2: Access the serial shell and get the device ID.
 
-<a name="Provision"></a>
-# Step 3: Provision the board
+You can use any device ID when you create a new device in Azure IoT Hub, but we require using the device's unique "DevEUI" string, consisting of 16 hex-chars representing an 8 byte unique ID, when connecting an IoT.Keystone Innovator Board.
 
-## 3.1 Load the Azure IoT bits and prerequisites on device
+On the console, type "identify" to get the Device ID (DevEUI) string:
+``` 
+#0012.4b00.18a7.f322> identify
+DevEUI: 00124B0018A7F322
+#0012.4b00.18a7.f322>
+```
 
--   Open a PuTTY session and connect to the device.
+-   [Create your device and get its connection string](https://github.com/Azure/azure-iot-device-ecosystem/blob/master/manage_iot_hub.md).  
 
--   Install the prerequisite packages by issuing the following commands from the command line on the device. Choose your commands based on the OS running on your device.
+In this example, you should use "00124B0018A7F322" as the device ID! 
 
-    **Debian or Ubuntu**
+The connection string will look like (for example):
 
-        sudo apt-get update
+`HostName={your hub ID}.azure-devices.net;DeviceId={Your Device ID};SharedAccessKey={Your Shared Access Key}`
 
-        sudo apt-get install -y curl uuid-dev libcurl4-openssl-dev build-essential cmake git
+Isolate these 2 important elements of the connection string as these will be used to provision your IoT.Keystone board for your Azure IoT Hub:
 
-    **Fedora**
+1. {your hub ID}.  Example: `contoso`.
+2. {your shared access key}.  Example: `ABCaoxABCDK85/peABC1105yjxFt6hABCDEFGHIJZZQ=`
 
-        sudo dnf check-update -y
-
-        sudo dnf install uuid-devel libcurl-devel openssl-devel gcc-c++ make cmake git
-
-    **Any Other Linux OS**
-
-        Use equivalent commands on the target OS
-
-    ***Note:*** *This setup process requires cmake version 2.8.12 or higher.* 
     
-    *You can verify the current version installed in your environment using the  following command:*
+### Provision the 3 connection string elements
 
-        cmake --version
+``` 
+#0012.4b00.18a7.f322> azure set hub contoso
+OK
+#0012.4b00.18a7.f322> azure set key ABCaoxABCDK85/peABC1105yjxFt6hABCDEFGHIJZZQ=
+OK
+#0012.4b00.18a7.f322> azure set
+Azure IoT Connection Settings:
+Hub: contoso.azure-devices.net
+Port: 8883
+SAS Token: SharedAccessSignature sr=contoso.azure-devices.net%2Fdevices%00124B0018A7F322&sig=ABCDEFGABCDEFGPxZqZafbg%2FwX6l8z%2Bo%2F7hU%3D&se=1581986104
+```
 
-    *This library also requires gcc version 4.9 or higher. You can verify the current version installed in your environment using the following command:*
-    
-        gcc --version 
-
-    *For information about how to upgrade your version of gcc on Ubuntu 14.04, see <http://askubuntu.com/questions/466651/how-do-i-use-the-latest-gcc-4-9-on-ubuntu-14-04>.*
-    
--   Download the SDK to the board by issuing the following command in PuTTY:
-
-        git clone --recursive https://github.com/Azure/azure-iot-sdk-c.git
-
--   Verify that you now have a copy of the source code under the
-    directory ~/azure-iot-sdk-c.
-
-<a name="Step-3-2-Build"></a>
-## 3.2 Build the samples
-
-There are two samples one for sending messages to IoT Hub and another for receiving messages from IoT Hub. Both samples supports different protocols. You can make modification to the samples with your choice of protocol before building the samples. By default the samples will build for AMQP protocol.  Follow the below instructions to edit the samples before building: 
-    
-### 3.2.1 Send Telemetry to IoT Hub Sample:
-
-1.  Open the telemetry sample file in a text editor
-
-		nano azure-iot-sdk-c/iothub_client/samples/iothub_ll_telemetry_sample/iothub_ll_telemetry_sample.c     
-
-2. Find the following placeholder for IoT connection string:
-
-        static const char* connectionString = "[device connection string]";
-
-3. Replace the above placeholder with device connection string.
-    
-4. Find the following place holder for editing protocol:
-
-          // Select the Protocol to use with the connection
-		#ifdef USE_AMQP
-		    //protocol = AMQP_Protocol_over_WebSocketsTls;
-		    protocol = AMQP_Protocol;
-		#endif
-		#ifdef USE_MQTT
-		    //protocol = MQTT_Protocol;
-		    //protocol = MQTT_WebSocket_Protocol;
-		#endif
-		#ifdef USE_HTTP
-		    //protocol = HTTP_Protocol;
-		#endif
-	
-5. Please uncomment the protocol that you would like to test with and comment other protocols. If testing for multiple protocols, please repeat above step for each protocol. 
-
-6. Save your changes by pressing Ctrl+O and when nano prompts you to save it as the same file, just press ENTER.
-
-7. Press Ctrl+X to exit nano.
-
-### 3.2.1 Send message from IoT Hub to Device Sample:
-
-1. Open the telemetry sample file in a text editor
-
-	 	nano azure-iot-sdk-c/iothub_client/samples/iothub_ll_c2d_sample/iothub_ll_c2d_sample.c
-
-2. Follow same steps 1-7 as above to edit this sample.
+The IoT.Keystone provisioning process accepts the (secret) shared access key.  This key is never transmitted to the IoT Hub.  Rather, a SAS token is generated and this is what is sent in the MQTT connection request, and printed to the console when requested.  The SAS token is bound to your hub and device ID, and is valid for 365 days from when the key was command `azure set key`.
 
 ### 3.2.1 Build the samples:
 
