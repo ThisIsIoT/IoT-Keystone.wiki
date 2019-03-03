@@ -1,8 +1,9 @@
----
-device: IoT.Keystone Innovator Board
----
 
-Configure the IoT.Keystone
+| device |
+| --- |
+| IoT.Keystone Innovator Board - Certified for Azure IoT variant |
+
+Configure the IoT.Keystone Innovator Board - Certified for Azure IoT variant - to deliver sensor data securely to your Azure IoT Hub.
 ===
 ---
 
@@ -11,26 +12,26 @@ Configure the IoT.Keystone
 -   [Introduction](#Introduction)
 -   [Step 1: Prerequisites](#Prerequisites)
 -   [Step 2: Prepare your Device](#PrepareDevice)
--   [Step 3: Build and Run the Sample](#Build)
+-   [Step 3: Provision the Device](#Provision)
 -   [Tips](#tips)
 -   [Next Steps](#NextSteps)
 
-# Instructions for using this template
-
--   Replace the text in {placeholders} with correct values.
--   Delete the lines {{enclosed}} after following the instructions enclosed between them.
--   It is advisable to use external links, wherever possible.
--   Remove this section from final document.
 
 <a name="Introduction"></a>
 # Introduction
 
+IoT.Keystone is the easiest way to get sensor data to your Azure IoT Hub instance.
+
+Unlike most other development boards, your IoT.Keystone Certified for Azure IoT variant of the IoT.Keystone Innovator Board does not require any coding, building or loading of firmware!  
+
+All you'll need to do is unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string using the board's built-in console configuration system.
+
 **About this document**
 
-This document describes how to connect {enter your device name here} device running {enter the OS name running on device} with Azure IoT SDK. This multi-step process includes:
+This document describes how to connect the IoT.Keystone Innovator Board Certified for Azure IoT device running the pre-loaded firmware. This multi-step process includes:
 -   Configuring Azure IoT Hub
 -   Registering your IoT device
--   Build and deploy Azure IoT SDK on device
+-   Provisioning your IoT device's connection string 
 
 <a name="Prerequisites"></a>
 # Step 1: Prerequisites
@@ -47,8 +48,8 @@ You should have the following items ready before beginning the process:
 # Step 2: Prepare your Device
 -   {{Write down the instructions required to setup, configure and connect your device. Please use external links when possible pointing to your own page with device preparation steps.}}
 
-<a name="Build"></a>
-# Step 3: Build and Run the sample
+<a name="Provision"></a>
+# Step 3: Provision the board
 
 ## 3.1 Load the Azure IoT bits and prerequisites on device
 
