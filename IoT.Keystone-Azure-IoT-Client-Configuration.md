@@ -22,9 +22,9 @@ Configure the IoT.Keystone Innovator Board - _Certified for Azure IoT variant_ -
 
 IoT.Keystone is the easiest way to get sensor data to your Azure IoT Hub instance.
 
-Unlike most other development boards, your IoT.Keystone Certified for Azure IoT variant of the IoT.Keystone Innovator Board does not require any coding, building or loading of firmware! No downloading of toolchains and build tools.  It has never been easier to securely move sensor data to the cloud. 
+Unlike most other development boards, your IoT.Keystone Certified for Azure IoT variant of the IoT.Keystone Innovator Board does not require any coding, building or loading of firmware! No downloading of toolchains and no running of build scripts.  It has never been easier to securely move sensor data to the cloud. 
 
-All you'll need to do is provision the device with elements of the connection string.   Unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string elements using the board's built-in console configuration system, as described below.
+All you'll need to do is provision the device over a serial console with elements of the connection string.   Unbox, plug the board into a free USB port on your PC, connect your terminal emulator and input your connection string elements using the board's built-in console configuration system, as described below.
 
 **About this document**
 
@@ -32,6 +32,8 @@ This document describes how to connect the IoT.Keystone Innovator Board Certifie
 -   Configuring Azure IoT Hub
 -   Registering your IoT device
 -   Provisioning your IoT device's connection string 
+
+In a nutshell, you need to have an Azure IoT Hub instance up, and an IoT device provisioned in the Hub.  Then grab the device's connection string and set it in the IoT.Keystone board.
 
 <a name="Prerequisites"></a>
 # Step 1: Prerequisites
@@ -80,43 +82,27 @@ Port: 8883
 SAS Token: SharedAccessSignature sr=contoso.azure-devices.net%2Fdevices%00124B0018A7F322&sig=ABCDEFGABCDEFGPxZqZafbg%2FwX6l8z%2Bo%2F7hU%3D&se=1581986104
 ```
 
-The IoT.Keystone provisioning process accepts the (secret) shared access key.  This key is never transmitted to the IoT Hub.  Rather, a SAS token is generated and this is what is sent in the MQTT connection request, and printed to the console when requested.  The SAS token is bound to your hub and device ID, and is valid for 365 days from when the key was command `azure set key`.
-
-### 3.2.1 Build the samples:
-
--   Build the SDK using following command. If you are facing any issues during build.
-
-        sudo ./azure-iot-sdk-c/build_all/linux/build.sh | tee LogFile.txt
-    
-    ***Note:*** *LogFile.txt in above command should be replaced with a file name where build output will be written.*
-    
-    *build.sh creates a folder called "cmake" under "~/azure-iot-sdk-c/". Inside "cmake" are all the results of the compilation of the complete software.*
+The IoT.Keystone provisioning process accepts the (secret) shared access key.  This key is never transmitted to the IoT Hub or reported to the console after it is entered.  Rather, a "SAS token" is generated and this is what is sent in the MQTT connection request, and printed to the console when requested.  The SAS token is bound to your hub and device ID, and is valid for 365 days from when the key was command `azure set key`.  See above for an example of what the SAS token looks like.  You don't need to record it or know what it is, it is just a unique identity that your device uses to identify itself to the Azure IoT Hub without actually sending a secret key over the link (even though the link is TLS encrypted Microsoft uses this extra layer). 
 
 
 <a name="Step-3-3-Run"></a>
 ## 3.3 Run and Validate the Samples
 
-In this section you will run the Azure IoT client SDK samples to validate
-communication between your device and Azure IoT Hub. You will send messages to the Azure IoT Hub service and validate that IoT Hub has successfully receive the data. You will also monitor any messages send from the Azure IoT Hub to client.
+In this section you will run the Azure IoT client on the IoT.Keystone Innovator Board to send sensor data to your IoT Hub instance!
+
+You can also send arbitrary "command" strings to the device, and it will print them to the console.
+
+For example, by default every 10 seconds, the IoT.Keystone board will send temperature, pressure, humidity, light and orientation measurements from the board's BME-280, OPT3001 and ICM-20948 sensors to the Azure IoT Hub.  This rate can be configured via the board's console. How often you send send measurements factors greatly into battery life.  This is because measurements of course need to activate the processor and sensors, which consumes energy, plus also activates the radio which consumes significant energy.
+
+You can also setup measurement triggers based on the ICM-20948's built-in motion event and gesture processing engine.  For example, setup a trigger on pick up, dropping, or vibration activities.  When these triggers are setup, the ICM-20948 is turned on in a lower power state to monitor for these events, but this state-of-art motion processor sips current and you can still get months or years out of a suitable battery.
+
 
 ### 3.3.1 Send Device Events to IOT Hub:
-
--   Run the sample by issuing following command.    
-
-		azure-iot-sdk-c/cmake/iotsdk_linux/iothub_client/samples/iothub_ll_telemetry_sample/iothub_ll_telemetry_sample
-
-
-### 3.3.2 Receive messages from IoT Hub
-
--   Run the sample by issuing following command.
-
-		azure-iot-sdk-c/cmake/iotsdk_linux/iothub_client/samples/iothub_ll_c2d_sample/iothub_ll_c2d_sample
-		
 
 <a name="NextSteps"></a>
 # Next Steps
 
-You have now learned how to run a sample application that collects sensor data and sends it to your IoT hub. To explore how to store, analyze and visualize the data from this application in Azure using a variety of different services, please click on the following lessons:
+You have now learned how to configure the IoT.Keystone Innovator Board to connect and report measurements to your IoT hub. To explore how to store, analyze and visualize the data from the IoT.Keystone Innovator Board in Azure using a variety of different services, please click on the following lessons:
 
 -   [Manage cloud device messaging with iothub-explorer]
 -   [Save IoT Hub messages to Azure data storage]
