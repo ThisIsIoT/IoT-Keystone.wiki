@@ -94,7 +94,7 @@ In this section you will run the Azure IoT client on the IoT.Keystone Innovator 
 
 You can also send arbitrary "command" strings to the device, and it will print them to the console.
 
-For example, by default every 10 seconds, the IoT.Keystone board will send temperature, pressure, humidity, light and orientation measurements from the board's BME-280, OPT3001 and ICM-20948 sensors to the Azure IoT Hub.  This rate can be configured via the board's console. How often you send send measurements factors greatly into battery life.  This is because measurements of course need to activate the processor and sensors, which consumes energy, plus also activates the radio which consumes significant energy.
+By default every 10 seconds the IoT.Keystone board will send temperature, pressure, humidity, light and orientation measurements from the board's BME-280, OPT3001 and ICM-20948 sensors to the Azure IoT Hub.  This rate can be configured via the board's console. How often your board sends measurements factors greatly into battery life.  This is because measurements need to activate the processor and sensors, which consumes energy, plus also needs to activate the radio transmitter for additional energy consumption.
 
 You can also setup measurement triggers based on the ICM-20948's built-in motion event and gesture processing engine.  For example, setup a trigger on pick up, dropping, or vibration activities.  When these triggers are setup, the ICM-20948 is turned on in a lower power state to monitor for these events, but this state-of-art motion processor sips current and you can still get months or years out of a suitable battery.
 
