@@ -90,7 +90,7 @@ The IoT.Keystone provisioning process accepts the (secret) shared access key.  T
 <a name="Measurements"></a>
 ## 4. Send Sensor Measurements to your Hub
 
-In this section you will run the Azure IoT client on the IoT.Keystone Innovator Board to send sensor data to your IoT Hub instance.
+In this section you will use the IoT.Keystone Innovator Board Azure IoTto send sensor data to your IoT Hub instance.
 
 You can also send arbitrary "command" strings to the device, and it will print them to the console.
 
@@ -102,7 +102,7 @@ You can also setup measurement triggers based on the ICM-20948's built-in motion
 <a name="NextSteps"></a>
 # Next Steps
 
-You have now learned how to configure the IoT.Keystone Innovator Board to connect and report measurements to your IoT hub. To explore how to store, analyze and visualize the data from the IoT.Keystone Innovator Board in Azure using a variety of different services, please click on the following lessons:
+You have now learned how to configure the IoT.Keystone Innovator Board - Certified for Azure IoT variant - to connect and report measurements to your IoT hub. To explore how to store, analyze and visualize the data from the IoT.Keystone Innovator Board in Azure using a variety of different services, please click on the following lessons:
 
 -   [Manage cloud device messaging with iothub-explorer]
 -   [Save IoT Hub messages to Azure data storage]
