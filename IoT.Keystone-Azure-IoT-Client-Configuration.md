@@ -70,7 +70,7 @@ Isolate these 2 important elements of the connection string as these will be use
 2. {your shared access key}.  Example: `ABCaoxABCDK85/peABC1105yjxFt6hABCDEFGHIJZZQ=`
 
 <a name="Provision"></a>    
-### Provision the 3 connection string elements
+### Provision the 2 connection string elements
 
 ``` 
 #0012.4b00.18a7.f322> azure set hub contoso
