@@ -89,7 +89,7 @@ The IoT.Keystone provisioning process accepts the (secret) shared access key.  T
 
 
 <a name="Measurements"></a>
-## 4. Send Sensor Measurements to your Hub
+## Step 4: Send Sensor Measurements to your Hub
 
 In this section you will use the IoT.Keystone Innovator Board Azure IoTto send sensor data to your IoT Hub instance.
 
