@@ -6,7 +6,7 @@
 Configure the IoT.Keystone Innovator Board - _Certified for Azure IoT variant_ - to deliver sensor data securely to your Azure IoT Hub.
 ===
 ---
-[Buy IoT.Keystone Innovator Board - Certified for Azure IoT variant](https://raw.githubusercontent.com/ThisIsIoT/thisisiot.github.io/master/iot-keysone-azure-buy-button.html)
+[Buy IoT.Keystone Innovator Board - Certified for Azure IoT variant](https://thisisiot.io/products/iot-keystone-innovator-board)
 
 # Table of Contents
 
