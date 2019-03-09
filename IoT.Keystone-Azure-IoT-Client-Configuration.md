@@ -37,7 +37,7 @@ This document describes how to connect the IoT.Keystone Innovator Board Certifie
 In a nutshell, you need to have an Azure IoT Hub instance up, and an IoT device provisioned in the Hub.  Then grab the device's connection string and set it in the IoT.Keystone board.
 
 <a name="Prerequisites"></a>
-# Step 1: Prerequisites
+## Step 1: Prerequisites
 
 You should have the following items ready before beginning the process:
 
@@ -45,7 +45,7 @@ You should have the following items ready before beginning the process:
 -   [Setup your IoT hub](https://github.com/Azure/azure-iot-device-ecosystem/blob/master/setup_iothub.md)
 
 <a name="PrepareDevice"></a>
-# Step 2: Access the serial shell and get the device ID.
+## Step 2: Access the serial shell and get the device ID.
 
 You can use any device ID when you create a new device in Azure IoT Hub, but we require using the device's unique "DevEUI" string, consisting of 16 hex-chars representing an 8 byte unique ID, when connecting an IoT.Keystone Innovator Board.
 
@@ -70,7 +70,7 @@ Isolate these 2 important elements of the connection string as these will be use
 2. {your shared access key}.  Example: `ABCaoxABCDK85/peABC1105yjxFt6hABCDEFGHIJZZQ=`
 
 <a name="Provision"></a>    
-### Provision the 2 connection string elements
+## Step 3: Provision the 2 connection string elements
 
 ``` 
 #0012.4b00.18a7.f322> azure set hub contoso
@@ -84,7 +84,7 @@ Port: 8883
 SAS Token: SharedAccessSignature sr=contoso.azure-devices.net%2Fdevices%00124B0018A7F322&sig=ABCDEFGABCDEFGPxZqZafbg%2FwX6l8z%2Bo%2F7hU%3D&se=1581986104
 ```
 
-The IoT.Keystone provisioning process accepts the (secret) shared access key.  This key is never transmitted to the IoT Hub or reported to the console after it is entered.  Rather, a "SAS token" is generated and this is what is sent in the MQTT connection request, and printed to the console when requested.  The SAS token is bound to your hub and device ID, and is valid for 365 days from when the key was command `azure set key`.  See above for an example of what the SAS token looks like.  You don't need to record it or know what it is, it is just a unique identity that your device uses to identify itself to the Azure IoT Hub without actually sending a secret key over the link (even though the link is TLS encrypted Microsoft uses this extra layer). 
+The IoT.Keystone provisioning process accepts the (secret) shared access key.  This key is never transmitted to the IoT Hub or reported to the console after it is entered.  Rather, a "SAS token" is generated and this is what is sent in the MQTT connection request, and printed to the console when requested.  The SAS token is bound to your hub and device ID, and is valid for 365 days from when the key was entered via the command `azure set key`.  See above for an example of what the SAS token looks like.  You don't need to record it or know what it is, it is just a unique identity that your device uses to identify itself to the Azure IoT Hub without actually sending a secret key over the link (even though the link is TLS encrypted Microsoft uses this extra layer). 
 
 
 <a name="Measurements"></a>
@@ -98,6 +98,17 @@ By default every 10 seconds the IoT.Keystone board will send temperature, pressu
 
 You can also setup measurement triggers based on the ICM-20948's built-in motion event and gesture processing engine.  For example, setup a trigger on pick up, dropping, or vibration activities.  When these triggers are setup, the ICM-20948 is turned on in a lower power state to monitor for these events, but this state-of-art motion processor sips current and you can still get months or years out of a suitable battery.
 
+<a name="Tips"></a>
+# Tips
+
+Before you will see any data from your IoT.Keystone Innovator Board on your Azure IoT Hub instance, your IoT.Keystone board must be within range of a gateway and associated with it.  This process is automatic and a successful association is indicated by regular brief pulses of the green LED.  The process could take up to a minute to complete, and while it is doing so the green LED will toggle at 1 Hz.  
+
+The gateway can be another IoT.Keystone Innovator Board configured in SLIP mode connected to a Linux host such as a Raspberry Pi offering the appropriate internet backhaul.  This gateway system requires running the `tunslip6` utility on the Pi and plugging an IoT.Keystone Innovator Board in SLIP mode into a USB port.  
+
+
+We also offer an easy-to-use ethernet-backhaul gateway that requires no configuration and will automatically create and manage the wireless network for all IoT.Keystone boards within range. 
+
+ 
 
 <a name="NextSteps"></a>
 # Next Steps
